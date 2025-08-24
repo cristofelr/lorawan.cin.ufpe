@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import axios from 'axios'
-
+import cin from './assets/cin.png';
 const API = import.meta.env.VITE_API_BASE || '/api'
 
 function Nav(){
@@ -20,6 +20,11 @@ function Nav(){
 function Hero(){
   return (
     <section id="inicio" className="section">
+  <img 
+        src={cin} 
+        alt="CIn-UFPE" 
+        style={{ maxHeight: 80, marginBottom: 20 }} 
+      />
       <h1>Seja Bem-vindo</h1>
       <p style={{ margin: '0 0 16px', color: '#444', lineHeight: 1.6 }}>
         Seja Bem-vindo à página de suporte para pesquisa em <b>LoRa</b> e <b>LoRaWAN</b>.
@@ -58,7 +63,7 @@ function AnaliseRapida(){
         <div className="cardlink">
           <h3 style={{ margin:'0 0 6px' }}>Resumo</h3>
           <div style={{ color:'#555' }}>
-            Total de mensagens: <b>{total}</b><br/>
+            Total de mensagens: <b>{total || stats.total || 0}</b><br/>
             Tipos: {tipos.length ? tipos.map(([k,v])=>`${k}=${v}`).join(' · ') : '—'}
           </div>
         </div>
@@ -108,7 +113,7 @@ function TabelaBanco(){
         }
       })
       setRows(r.data.items || [])
-      setTotal(r.data.total || 0)
+      setTotal(Number(r.data.total || 0))
     }catch(e){
       console.error(e); setErr('Falha ao carregar dados')
     }finally{
@@ -259,7 +264,7 @@ function Footer(){
     <footer className="app-footer">
       <div>📬 Contato dos pesquisadores:</div>
       <div>Renato Mariz de Moraes — <a href="mailto:renatomdm@cin.ufpe.br">renatomdm@cin.ufpe.br</a></div>
-      <div>Cristofe Coelho Lopes da Rocha — <a href="mailto:cclr@cin.ufpe.br">cclr@cin.ufpe.br</a> | <a href="https://wa.me/5582988092476" target="_blank" rel="noreferrer">WhatsApp</a></div>
+      <div>Cristofe Coelho Lopes da Rocha — <a href="mailto: cclr@cin.ufpe.br">cclr@cin.ufpe.br</a> | <a href="https://wa.me/5582988092476" target="_blank" rel="noreferrer">WhatsApp</a></div>
       <div>Paulo Filipe Candido Barbosa — <a href="mailto:pfcb@cin.ufpe.br">pfcb@cin.ufpe.br</a></div>
       <div style={{ marginTop: 8, fontSize: 12 }}>© {new Date().getFullYear()} Pesquisa de Doutorado / CIN-UFPE</div>
     </footer>
